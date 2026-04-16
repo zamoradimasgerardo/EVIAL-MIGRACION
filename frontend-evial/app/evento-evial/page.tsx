@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import GraficasEventoEvial from '@/components/evento-evial/graficas';
 
 type Resumen = {
   TOTAL_INSCRITOS: number;
@@ -169,6 +170,11 @@ export default function EventoEvialPage() {
               />
             </div>
 
+            <GraficasEventoEvial
+              curso={data.graficas.curso}
+              remisiones={data.graficas.remisiones}
+            />
+
             <div className="mt-6 rounded-lg bg-white p-6 shadow-md">
               <h2 className="mb-4 text-xl font-bold text-slate-800">
                 Detalle de personas inscritas
@@ -177,9 +183,9 @@ export default function EventoEvialPage() {
                 Total de filas: {data.totalDetalle}
               </p>
 
-              <div className="overflow-x-auto">
-                <table className="min-w-full border border-slate-200 text-sm">
-                  <thead className="bg-slate-900 text-white">
+              <div className="max-h-[650px] overflow-auto rounded border border-slate-200">
+                <table className="min-w-full border-collapse text-sm">
+                  <thead className="sticky top-0 z-10 bg-slate-900 text-white">
                     <tr>
                       <th className="border px-3 py-2">Persona</th>
                       <th className="border px-3 py-2">Nombres</th>
@@ -197,7 +203,10 @@ export default function EventoEvialPage() {
                   </thead>
                   <tbody>
                     {data.detalle.map((fila) => (
-                      <tr key={`${fila.PERSONA}-${fila.PLACA}`} className="even:bg-slate-50">
+                      <tr
+                        key={`${fila.PERSONA}-${fila.PLACA}`}
+                        className="even:bg-slate-50"
+                      >
                         <td className="border px-3 py-2 text-center">{fila.PERSONA}</td>
                         <td className="border px-3 py-2">{fila.NOMBRES}</td>
                         <td className="border px-3 py-2">{fila.APELLIDOS}</td>
@@ -206,7 +215,15 @@ export default function EventoEvialPage() {
                         <td className="border px-3 py-2 text-center">{fila.TIPO_PLACA}</td>
                         <td className="border px-3 py-2 text-center">{fila.PLACA}</td>
                         <td className="border px-3 py-2 text-center">
-                          {fila.RESULTADO_CURSO}
+                          <span
+                            className={`rounded px-2 py-1 text-xs font-semibold ${
+                              fila.RESULTADO_CURSO === 'GANO'
+                                ? 'bg-green-100 text-green-700'
+                                : 'bg-red-100 text-red-700'
+                            }`}
+                          >
+                            {fila.RESULTADO_CURSO}
+                          </span>
                         </td>
                         <td className="border px-3 py-2 text-center">
                           {fila.TOTAL_REMISIONES}
